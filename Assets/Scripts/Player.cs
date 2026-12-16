@@ -1,10 +1,23 @@
+using System.Data;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [Header("ˆÚ“®ŠÖŒW")]
     private Vector3 _Vec = new Vector3(0, 0, 0);
     // ˆÚ“®—Ê
-    private const float _Scalar = 0.1f;
+    [SerializeField] private float _Scalar = 0.1f;
+
+    [Header("‰ñ“]ŠÖŒW")]
+    // Šp‘¬“x
+    [SerializeField] private  float _RotScalar = 0.1f;
+    // x²
+    private float rotationX_ = 0;
+    // y²
+    private float rotationY_ = 0;
+    private Vector3 _Rot = new Vector3(0, 0, 0);
+
+
     // Update is called once per frame
     void Start()
     {
@@ -27,13 +40,13 @@ public class Player : MonoBehaviour
         if (Input.GetKey(KeyCode.W))
         {
             Debug.Log("‘Oi");
-            _Vec.z += _Scalar;
+            _Vec += transform.forward * _Scalar;
         }
 
         if (Input.GetKey(KeyCode.S))
         {
             Debug.Log("Œã‘Ş");
-            _Vec.z -= _Scalar;
+            _Vec -= transform.forward * _Scalar;
         }
 
         var pos = transform.position;
@@ -51,24 +64,36 @@ public class Player : MonoBehaviour
         if (Input.GetKey(KeyCode.UpArrow))
         {
             Debug.Log("‹“_ãˆÚ“®");
+            rotationY_ += _RotScalar;
         }
 
         if (Input.GetKey(KeyCode.DownArrow))
         {
             Debug.Log("‹“_‰ºˆÚ“®");
+            rotationY_ -= _RotScalar;
         }
 
         if (Input.GetKey(KeyCode.RightArrow))
         {
             Debug.Log("‹“_‰EˆÚ“®");
-
+            rotationX_ += _RotScalar;
         }
 
         if (Input.GetKey(KeyCode.LeftArrow))
         {
             Debug.Log("‹“_¶ˆÚ“®");
+            rotationX_ -= _RotScalar;
 
         }
 
+        float _radian = rotationX_ * Mathf.Deg2Rad;
+
+        _Rot.x = Mathf.Cos(_radian);
+        _Rot.y = Mathf.Sin(_radian);
+
+        _Rot = _Rot * _RotScalar;
+
+        // ‰ñ“]‚ğ”½‰f‚·‚é
+        transform.rotation = Quaternion.LookRotation(new Vector3(_Rot.y, 0, _Rot.x)) * Quaternion.Euler(rotationY_, 0, 0);
     }
 }
