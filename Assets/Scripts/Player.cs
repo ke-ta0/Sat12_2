@@ -16,8 +16,10 @@ public class Player : MonoBehaviour
     // yŽ²
     private float rotationY_ = 0;
     private Vector3 _Rot = new Vector3(0, 0, 0);
-
-
+    [Header("Ž‹–ìŠÖŒW")]
+    // Ž‹–ì
+    [SerializeField] private float _angle;
+    public float Angle => _angle;
     // Update is called once per frame
     void Start()
     {
